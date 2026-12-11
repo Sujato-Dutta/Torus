@@ -1,0 +1,34 @@
+name: Verify Torus
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install isolated Python dependencies
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install -r requirements.txt
+      - name: Verify domain contracts
+        run: venv/bin/python -m pytest backend/tests -q
+      - name: Verify three-handover fixture
+        run: venv/bin/python -m backend.evaluate --trials 1 --output .data/evaluation.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
