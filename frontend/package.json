@@ -1,0 +1,26 @@
+{
+  "name": "torus-workspace",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "format": "prettier --write src vite.config.ts index.html"
+  },
+  "dependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "lucide-react": "*"
+  },
+  "devDependencies": {
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "@vitejs/plugin-react": "*",
+    "typescript": "*",
+    "vite": "*",
+    "prettier": "*"
+  },
+  "engines": { "node": ">=22.12" }
+}
