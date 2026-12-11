@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+httpx2
+pytest
+cryptography
+openai
+anthropic
+google-genai
+mcp
+claude-agent-sdk
+jsonschema
